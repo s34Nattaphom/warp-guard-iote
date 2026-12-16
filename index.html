@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WARP-GUARD | IOTE CAMP 3 — Mission 03: Super Mario Special Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="logic.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- Pixel Sky Clouds (Decorative) -->
+  <div class="sky-clouds" aria-hidden="true">
+    <div class="pixel-cloud cloud-1"></div>
+    <div class="pixel-cloud cloud-2"></div>
+    <div class="pixel-cloud cloud-3"></div>
+  </div>
+
+  <header class="hero-header">
+    <div class="container">
+      <div class="poster-badges" aria-label="ป้ายภารกิจ">
+        <span class="poster-tag tag-camp">IOTE CAMP 3 • KMITL</span>
+        <span class="poster-tag tag-mission">MISSION 03 | SUPER MARIO SPECIAL MISSION</span>
+      </div>
+
+      <div class="pixel-window hero-window">
+        <div class="window-bar">
+          <span class="window-title">WARP-GUARD.EXE — MUSHROOM KINGDOM PIPE MONITOR</span>
+          <span class="window-close-glyph" aria-hidden="true">X</span>
+        </div>
+        <div class="window-body">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="hero-kicker">EDGE IOT WATER-LEAK &amp; MOTORIZED VALVE SYSTEM</p>
+              <h1 class="hero-title">WARP-GUARD</h1>
+              <p class="hero-subtitle">
+                ระบบตรวจจับท่อน้ำ Warp Pipe รั่วแยกโซนด้วยเซนเซอร์ 3 จุด พร้อมสั่งหมุนบอลวาล์ว 12V ปิดอัตโนมัติใน 5 วินาทีแม้ไม่มีเน็ต
+              </p>
+              <div class="hero-stats" aria-label="จุดเด่นของระบบ">
+                <span class="stat-pill">งบต้นแบบ ~1,580 บาท</span>
+                <span class="stat-pill">เช็กซ้ำกันพลาด 5 วินาที</span>
+                <span class="stat-pill">ทำงานได้แม้ไร้เน็ต</span>
+              </div>
+            </div>
+            <div class="hero-emblem" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="mario-pipe-emblem">
+                <rect x="18" y="42" width="84" height="22" fill="#43b047" stroke="#111111" stroke-width="4" />
+                <rect x="26" y="64" width="68" height="48" fill="#43b047" stroke="#111111" stroke-width="4" />
+                <rect x="28" y="46" width="14" height="14" fill="#8ee86d" />
+                <rect x="34" y="68" width="12" height="40" fill="#8ee86d" />
+                <rect x="76" y="46" width="18" height="14" fill="#2c7a2f" />
+                <rect x="72" y="68" width="16" height="40" fill="#2c7a2f" />
+                <rect x="44" y="8" width="32" height="30" fill="#fbd000" stroke="#111111" stroke-width="4" />
+                <text x="60" y="30" text-anchor="middle" font-family="'Silkscreen', monospace" font-size="20" font-weight="700" fill="#111111">!</text>
+              </svg>
+            </div>
+          </div>
+
+          <nav class="section-nav" aria-label="สารบัญหลัก">
+            <ul class="nav-list">
+              <li><a href="#sec-idea">1. ปัญหา &amp; ไอเดีย</a></li>
+              <li><a href="#sec-simulator">2. กดลองท่อจำลอง</a></li>
+              <li><a href="#sec-steps">3. ขั้นตอนวิธีทำ</a></li>
+              <li><a href="#sec-summary">4. งบ &amp; การต่อยอด</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container main-stack">
+    <!-- SECTION 01: PROBLEM & IDEA -->
+    <section id="sec-idea" class="pixel-window">
+      <div class="window-bar">
+        <h2 class="window-title">01 // ปัญหา &amp; ไอเดียแก้ปัญหา</h2>
+        <span class="window-close-glyph" aria-hidden="true">X</span>
+      </div>
+      <div class="window-body">
+        <p class="lead-text">
+          มาริโอ้เป็นช่างประปาที่ต้องดูแลท่อ Warp Pipe เส้นเลือดหลักของอาณาจักรเห็ด
+          เช่นเดียวกับท่อประปาจริงในไทยที่มักฝังใต้ดินหรือซ่อนตามกำแพง เวลารั่วซึมตอนกลางคืนหรือท่อแตก กว่าจะรู้ตัวค่าน้ำก็พุ่งหรือพื้นที่เสียหายไปแล้ว
+        </p>
+
+        <div class="three-col-grid">
+          <article class="mini-step step-red">
+            <span class="step-num">1. เซนเซอร์ 3 จุดจับพิกัดโซน</span>
+            <h3>Q_IN • Q_MID • Q_OUT</h3>
+            <p>ติดเซนเซอร์ไหล 3 จุดแบ่ง Zone A และ Zone B คู่เซนเซอร์แรงดัน จึงระบุได้จริงว่าน้ำรั่วช่วงไหน</p>
+          </article>
+
+          <article class="mini-step step-gold">
+            <span class="step-num">2. เช็กซ้ำ 5 วิ + แรงดันตกกลางคืน</span>
+            <h3>ตรงสเปกจริงไม่หลอน</h3>
+            <p>กลางวันจับส่วนต่าง ΔQ ≥ 1.0 L/m ส่วนกลางคืน (01:00–04:00) จับแรงดันตก ≤ 2.4 bar แม้น้ำนิ่ง 0.0 L/m</p>
+          </article>
+
+          <article class="mini-step step-blue">
+            <span class="step-num">3. เตือน หรือ หมุนบอลวาล์วปิด</span>
+            <h3>Motorized Ball Valve 12V</h3>
+            <p>รั่วซึมเตือนไฟเหลืองไม่ตัดน้ำ แต่ถ้าท่อแตกหนักสั่งรีเลย์หมุนบอลวาล์ว 12V ปิดทันทีและตัดไฟอัตโนมัติ (0W ค้าง)</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: INTERACTIVE WARP PIPE SIMULATOR -->
+    <section id="sec-simulator" class="pixel-window">
+      <div class="window-bar">
+        <h2 class="window-title">02 // กดลองเล่นตัวจำลองท่อ WARP PIPE</h2>
+        <span class="window-close-glyph" aria-hidden="true">X</span>
+      </div>
+      <div class="window-body">
+        <!-- Primary Scenario Buttons -->
+        <div class="sim-primary-bar" role="group" aria-label="เลือกสถานการณ์จำลอง">
+          <button type="button" class="pixel-btn btn-green is-active" data-scenario="normal">ปกติ</button>
+          <button type="button" class="pixel-btn btn-gold" data-scenario="pinhole">ลองทำท่อรั่วซึม</button>
+          <button type="button" class="pixel-btn btn-red" data-scenario="burst">ลองทำท่อแตกหนัก</button>
+        </div>
+
+        <!-- Interactive Warp Pipe SVG with 3 Flow Sensors + Stacked Center Node -->
+        <figure class="pipe-stage-frame">
+          <svg id="warp-pipe-svg"
+               class="warp-pipe-svg"
+               viewBox="0 0 920 340"
+               data-state="normal"
+               data-valve="open"
+               data-leak-zone="none"
+               role="group"
+               aria-labelledby="pipe-svg-title"
+               aria-describedby="pipe-svg-desc">
+            <title id="pipe-svg-title">ตัวจำลองท่อส่งน้ำ Warp Pipe แบบ 3 เซนเซอร์โต้ตอบได้</title>
+            <desc id="pipe-svg-desc">แสดงค่า Q_IN, บอลวาล์ว 12V, ท่อ Zone A (คลิกได้), เซนเซอร์แรงดันและ Q_MID กลางท่อ, ท่อ Zone B (คลิกได้) และ Q_OUT</desc>
+
+            <!-- Backdrop -->
+            <rect x="0" y="0" width="920" height="284" fill="#d9f3ff" />
+            <rect x="0" y="284" width="920" height="16" fill="#6cc039" stroke="#111111" stroke-width="3" />
+            <rect x="0" y="300" width="920" height="40" fill="#c84c0c" stroke="#111111" stroke-width="3" />
+
+            <!-- Top Center ΔQ Pill Readout -->
+            <rect x="355" y="14" width="210" height="46" fill="#fff9db" stroke="#111111" stroke-width="3" />
+            <text x="460" y="31" text-anchor="middle" class="svg-mini-dark">LEAK CHECK (ΔQ / P)</text>
+            <text id="svg-diff" x="460" y="50" text-anchor="middle" class="svg-pill-val">ΔQ 0.1 L/m</text>
+
+            <!-- Inlet Tank -->
+            <rect x="14" y="96" width="62" height="188" fill="#4f94d4" stroke="#111111" stroke-width="4" />
+            <rect x="18" y="116" width="54" height="164" fill="#049cd8" opacity="0.65" />
+            <text x="45" y="86" text-anchor="middle" class="svg-label">INLET</text>
+            <text x="45" y="186" text-anchor="middle" class="svg-label-light">PUMP</text>
+
+            <rect x="76" y="165" width="12" height="26" fill="#43b047" stroke="#111111" stroke-width="3" />
+
+            <!-- Q_IN Sensor -->
+            <rect x="88" y="148" width="118" height="60" fill="#222222" stroke="#111111" stroke-width="3" />
+            <text x="147" y="168" text-anchor="middle" class="svg-mini-light">Q_IN</text>
+            <rect x="94" y="176" width="106" height="24" fill="#fbd000" stroke="#111111" stroke-width="2" />
+            <text id="svg-qin" x="147" y="193" text-anchor="middle" class="svg-pill-val">12.0 L/m</text>
+
+            <rect x="206" y="165" width="12" height="26" fill="#43b047" stroke="#111111" stroke-width="3" />
+
+            <!-- Motorized Ball Valve 12V (CR02) -->
+            <g class="valve-assembly">
+              <rect x="208" y="80" width="104" height="28" fill="#ffffff" stroke="#111111" stroke-width="3" />
+              <text id="svg-valve" x="260" y="99" text-anchor="middle" class="svg-pill-val">เปิดอยู่</text>
+              <rect x="222" y="114" width="76" height="24" fill="#049cd8" stroke="#111111" stroke-width="3" />
+              <text x="260" y="130" text-anchor="middle" class="svg-mini-light">12V CR02</text>
+              <rect x="218" y="138" width="84" height="80" fill="#e5e7eb" stroke="#111111" stroke-width="4" />
+              <rect class="valve-gate" x="252" y="154" width="16" height="48" fill="#6cc039" stroke="#111111" stroke-width="3" />
+              <text x="260" y="238" text-anchor="middle" class="svg-label">BALL VALVE</text>
+            </g>
+
+            <!-- ZONE A CLICKABLE PIPE -->
+            <g data-pipe-zone="zone-a"
+               class="pipe-zone-btn"
+               role="button"
+               tabindex="0"
+               aria-label="คลิกจำลองจุดรั่ว Zone A ช่วงต้นท่อ">
+              <rect class="zone-pipe-body" x="302" y="154" width="146" height="48" fill="#43b047" stroke="#111111" stroke-width="4" />
+              <rect x="302" y="158" width="146" height="10" fill="#8ee86d" opacity="0.7" />
+              <line class="water-stream" x1="314" y1="178" x2="438" y2="178" />
+              <rect x="326" y="114" width="98" height="26" fill="#ffffff" stroke="#111111" stroke-width="3" />
+              <text x="375" y="132" text-anchor="middle" class="svg-label">ZONE A</text>
+
+              <!-- Leak Spray Zone A -->
+              <g class="leak-spray leak-spray-a" aria-hidden="true">
+                <polygon points="375,202 359,236 369,236 364,264 386,264 381,236 391,236" fill="#049cd8" stroke="#111111" stroke-width="2" />
+                <circle cx="356" cy="252" r="5" fill="#4cc9ff" stroke="#111111" stroke-width="2" />
+                <circle cx="394" cy="250" r="5" fill="#4cc9ff" stroke="#111111" stroke-width="2" />
+              </g>
+            </g>
+
+            <!-- Stacked Center Sensor Node: PRESSURE (top) + Q_MID (bottom on pipe axis) -->
+            <g class="center-sensor-stack">
+              <!-- PRESSURE Box -->
+              <rect x="448" y="80" width="116" height="58" fill="#f26522" stroke="#111111" stroke-width="3" />
+              <text x="506" y="98" text-anchor="middle" class="svg-mini-light">PRESSURE</text>
+              <rect x="453" y="105" width="106" height="26" fill="#ffffff" stroke="#111111" stroke-width="2" />
+              <text id="svg-pressure" x="506" y="123" text-anchor="middle" class="svg-pill-val">3.0 bar</text>
+
+              <!-- Connector between Pressure & Pipe -->
+              <rect x="500" y="138" width="12" height="10" fill="#111111" />
+
+              <!-- Q_MID Sensor Box -->
+              <rect x="448" y="148" width="116" height="60" fill="#222222" stroke="#111111" stroke-width="3" />
+              <text x="506" y="168" text-anchor="middle" class="svg-mini-light">Q_MID</text>
+              <rect x="453" y="176" width="106" height="24" fill="#fbd000" stroke="#111111" stroke-width="2" />
+              <text id="svg-qmid" x="506" y="193" text-anchor="middle" class="svg-pill-val">11.9 L/m</text>
+            </g>
+
+            <!-- ZONE B CLICKABLE PIPE -->
+            <g data-pipe-zone="zone-b"
+               class="pipe-zone-btn"
+               role="button"
+               tabindex="0"
+               aria-label="คลิกจำลองจุดรั่ว Zone B ช่วงปลายท่อ">
+              <rect class="zone-pipe-body" x="564" y="154" width="146" height="48" fill="#43b047" stroke="#111111" stroke-width="4" />
+              <rect x="564" y="158" width="146" height="10" fill="#8ee86d" opacity="0.7" />
+              <line class="water-stream" x1="576" y1="178" x2="700" y2="178" />
+              <rect x="588" y="114" width="98" height="26" fill="#ffffff" stroke="#111111" stroke-width="3" />
+              <text x="637" y="132" text-anchor="middle" class="svg-label">ZONE B</text>
+
+              <!-- Leak Spray Zone B -->
+              <g class="leak-spray leak-spray-b" aria-hidden="true">
+                <polygon points="637,202 621,236 631,236 626,264 648,264 643,236 653,236" fill="#049cd8" stroke="#111111" stroke-width="2" />
+                <circle cx="618" cy="252" r="5" fill="#4cc9ff" stroke="#111111" stroke-width="2" />
+                <circle cx="656" cy="250" r="5" fill="#4cc9ff" stroke="#111111" stroke-width="2" />
+              </g>
+            </g>
+
+            <!-- Q_OUT Sensor -->
+            <rect x="710" y="148" width="118" height="60" fill="#222222" stroke="#111111" stroke-width="3" />
+            <text x="769" y="168" text-anchor="middle" class="svg-mini-light">Q_OUT</text>
+            <rect x="716" y="176" width="106" height="24" fill="#fbd000" stroke="#111111" stroke-width="2" />
+            <text id="svg-qout" x="769" y="193" text-anchor="middle" class="svg-pill-val">11.8 L/m</text>
+
+            <!-- Outlet Pipe & Farm Tank -->
+            <rect x="828" y="165" width="12" height="26" fill="#43b047" stroke="#111111" stroke-width="3" />
+            <rect x="840" y="96" width="66" height="188" fill="#4f94d4" stroke="#111111" stroke-width="4" />
+            <rect x="844" y="128" width="58" height="152" fill="#049cd8" opacity="0.65" />
+            <text x="873" y="86" text-anchor="middle" class="svg-label">FARM</text>
+            <text x="873" y="186" text-anchor="middle" class="svg-label-light">OUT</text>
+          </svg>
+          <figcaption class="stage-caption">
+            คลิกที่ท่อ <strong>Zone A</strong> หรือ <strong>Zone B</strong> บนภาพเพื่อสลับจำลองจุดรั่วเฉพาะโซนได้ทันที
+          </figcaption>
+        </figure>
+
+        <!-- Plain-Thai Narration & Compact Status Strip -->
+        <div class="status-strip">
+          <div class="status-narration-box">
+            <div class="status-top-row">
+              <span class="hud-label">สถานะระบบ</span>
+              <strong id="sim-status-badge" class="status-badge" aria-live="polite">ปกติ — น้ำไหลสมดุล</strong>
+            </div>
+            <p id="sim-narration" class="sim-narration" aria-live="polite">
+              น้ำไหลผ่าน Zone A และ Zone B ปกติ (ΔQ ไม่เกินเกณฑ์ ±0.4 L/m ไม่แจ้งเตือนมั่ว)
+            </p>
+          </div>
+
+          <div class="led-panel" aria-label="ไฟสถานะหน้าตู้ 3 สี">
+            <div class="led-item">
+              <span id="led-green" class="led led-green is-on" data-active="true" aria-hidden="true"></span>
+              <span>เขียว: ปกติ</span>
+            </div>
+            <div class="led-item">
+              <span id="led-yellow" class="led led-yellow" data-active="false" aria-hidden="true"></span>
+              <span>เหลือง: เช็กซ้ำ / รั่วซึม</span>
+            </div>
+            <div class="led-item">
+              <span id="led-red" class="led led-red" data-active="false" aria-hidden="true"></span>
+              <span>แดง: ปิดวาล์วฉุกเฉิน</span>
+            </div>
+          </div>
+
+          <div class="debounce-panel">
+            <div class="debounce-head">
+              <span class="hud-label">เช็กซ้ำ 5 วิ (Debounce)</span>
+              <span id="val-debounce-text" class="debounce-value" aria-live="polite">0 / 5 วินาที</span>
+            </div>
+            <div class="debounce-track">
+              <div id="bar-debounce-fill"
+                   class="debounce-fill"
+                   role="progressbar"
+                   aria-label="ตัวนับเช็กซ้ำ 5 วินาที"
+                   aria-valuemin="0"
+                   aria-valuemax="5"
+                   aria-valuenow="0"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slim Secondary Controls Row -->
+        <div class="sim-secondary-bar">
+          <div class="switch-row">
+            <label class="switch-control" for="toggle-night">
+              <input type="checkbox" id="toggle-night" switch>
+              <span class="switch-text">โหมดกลางคืน (01:00–04:00)</span>
+            </label>
+
+            <label class="switch-control" for="toggle-wifi">
+              <input type="checkbox" id="toggle-wifi" switch checked>
+              <span class="switch-text">Wi-Fi / MQTT</span>
+            </label>
+
+            <span id="val-wifi" class="wifi-pill" data-wifi="online" aria-live="polite">ออนไลน์</span>
+          </div>
+
+          <button type="button" id="btn-reset-valve" class="pixel-btn btn-blue">เปิดวาล์วคืน (รีเซ็ต)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: HOW IT WORKS (4 STEPS) -->
+    <section id="sec-steps" class="pixel-window">
+      <div class="window-bar">
+        <h2 class="window-title">03 // ขั้นตอนวิธีทำจริง (4 สเต็ป)</h2>
+        <span class="window-close-glyph" aria-hidden="true">X</span>
+      </div>
+      <div class="window-body">
+        <div class="steps-flow">
+          <!-- Step 1 -->
+          <div class="step-block">
+            <h3 class="step-heading"><span class="step-badge">STEP 1</span> วางจุดติดเซนเซอร์ 3 จุด + บอลวาล์ว 12V</h3>
+            <p class="step-desc">
+              ติด <strong>YF-S201</strong> ทั้ง 3 จุดคือต้นทาง (Q_IN), กลางท่อ (Q_MID) และปลายทาง (Q_OUT) เพื่อแยก Zone A / Zone B,
+              ติด <strong>Pressure Sensor</strong> กลางแนวท่อ และติด <strong>Motorized Ball Valve 12V (CR02)</strong> หน้าโซนเพื่อตัดน้ำแบบไม่เปลืองไฟค้าง
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-block">
+            <h3 class="step-heading"><span class="step-badge">STEP 2</span> ผังต่อวงจร ESP32 + SPDT Relay + 1N4007 + LM2596</h3>
+            <figure class="diagram-frame">
+              <svg viewBox="0 0 880 370" class="wiring-svg" role="img" aria-labelledby="wiring-svg-title">
+                <title id="wiring-svg-title">แผนภาพการต่อวงจร 12V, Buck LM2596, ESP32, เซนเซอร์ YF-S201 3 ตัว, SPDT Relay, Flyback Diode 1N4007 และ Motorized Ball Valve CR02</title>
+
+                <rect x="0" y="0" width="880" height="370" fill="#fffdf5" />
+
+                <!-- Power Supply 12V -->
+                <rect x="20" y="24" width="196" height="66" fill="#222222" stroke="#111111" stroke-width="3" />
+                <text x="118" y="50" text-anchor="middle" class="svg-head-light">ADAPTER 12V 2A</text>
+                <text x="118" y="72" text-anchor="middle" class="svg-mini-light">+12V / GND Rail</text>
+
+                <!-- Buck LM2596 -->
+                <rect x="20" y="130" width="196" height="74" fill="#049cd8" stroke="#111111" stroke-width="3" />
+                <text x="118" y="158" text-anchor="middle" class="svg-head-light">BUCK LM2596</text>
+                <text x="118" y="180" text-anchor="middle" class="svg-mini-light">Step-Down 12V → 5V</text>
+
+                <!-- Wire 12V -> Buck -> ESP32 -->
+                <line x1="118" y1="90" x2="118" y2="130" stroke="#e52521" stroke-width="4" />
+                <line x1="216" y1="166" x2="266" y2="166" stroke="#f26522" stroke-width="4" />
+                <text x="241" y="156" text-anchor="middle" class="svg-sub">5V</text>
+
+                <!-- ESP32 Center Block -->
+                <rect x="266" y="100" width="326" height="222" fill="#2d3748" stroke="#111111" stroke-width="4" />
+                <rect x="266" y="100" width="326" height="34" fill="#6cc039" stroke="#111111" stroke-width="4" />
+                <text x="429" y="122" text-anchor="middle" class="svg-head-dark">ESP32 DEVKIT V1</text>
+
+                <text x="280" y="158" class="svg-pin">VIN (5V) / GND ← LM2596</text>
+                <text x="280" y="182" class="svg-pin">GPIO 18 (INT) ← Q_IN (YF-S201)</text>
+                <text x="280" y="206" class="svg-pin">GPIO 19 (INT) ← Q_MID (YF-S201)</text>
+                <text x="280" y="230" class="svg-pin">GPIO 21 (INT) ← Q_OUT (YF-S201)</text>
+                <text x="280" y="254" class="svg-pin">GPIO 34 (ADC) ← Pressure 3.3V</text>
+                <text x="280" y="278" class="svg-pin">GPIO 26 (OUT) → SPDT Relay IN</text>
+                <text x="280" y="302" class="svg-pin">GPIO 25/33/14 → LED/Buz/Reset</text>
+
+                <!-- Sensors on Bottom Left -->
+                <rect x="20" y="236" width="196" height="104" fill="#e6f6ff" stroke="#111111" stroke-width="3" />
+                <text x="118" y="262" text-anchor="middle" class="svg-mini-dark">3× YF-S201 + PRESS.</text>
+                <text x="118" y="286" text-anchor="middle" class="svg-sub">ตัวต้านทานแบ่งแรงดัน</text>
+                <text x="118" y="308" text-anchor="middle" class="svg-sub">5V → 3.3V Safe GPIO</text>
+                <line x1="216" y1="274" x2="266" y2="212" stroke="#049cd8" stroke-width="3" />
+                <line x1="216" y1="296" x2="266" y2="250" stroke="#049cd8" stroke-width="3" />
+
+                <!-- 1-Ch SPDT Relay 5V -->
+                <rect x="626" y="118" width="234" height="82" fill="#fbd000" stroke="#111111" stroke-width="3" />
+                <text x="743" y="144" text-anchor="middle" class="svg-head-dark">1-CH SPDT RELAY 5V</text>
+                <text x="743" y="166" text-anchor="middle" class="svg-sub">COM (+12V)</text>
+                <text x="743" y="186" text-anchor="middle" class="svg-sub">NC → OPEN / NO → CLOSE</text>
+
+                <!-- Wire 12V direct to Relay COM -->
+                <polyline points="216,48 743,48 743,118" fill="none" stroke="#e52521" stroke-width="4" />
+                <text x="480" y="38" text-anchor="middle" class="svg-sub">+12V Power Line (แยกไฟเลี้ยงมอเตอร์ออกจากบอร์ด ESP32)</text>
+
+                <!-- Wire ESP32 GPIO 26 -> SPDT Relay -->
+                <line x1="592" y1="274" x2="626" y2="168" stroke="#6cc039" stroke-width="4" />
+
+                <!-- Motorized Ball Valve 12V CR02 + Limit Switch + 1N4007 -->
+                <rect x="626" y="232" width="234" height="114" fill="#ffe9e9" stroke="#111111" stroke-width="3" />
+                <text x="743" y="258" text-anchor="middle" class="svg-mini-dark">BALL VALVE 12V (CR02)</text>
+                <text x="743" y="280" text-anchor="middle" class="svg-sub">3-Wire w/ Limit Switch (0W ค้าง)</text>
+                <rect x="640" y="294" width="206" height="36" fill="#ffffff" stroke="#e52521" stroke-width="3" />
+                <text x="743" y="317" text-anchor="middle" class="svg-badge-red">คร่อม Diode 1N4007 กันไฟย้อน</text>
+
+                <line x1="743" y1="200" x2="743" y2="232" stroke="#e52521" stroke-width="4" />
+              </svg>
+              <figcaption class="wiring-caption">
+                แยกไฟ 12V (ผ่าน SPDT Relay) กับไฟ 5V (LM2596) เพื่อไม่ให้ไฟมอเตอร์ดึงบอร์ดตก ส่วน Limit Switch ในบอลวาล์ว CR02 ช่วยตัดไฟอัตโนมัติเมื่อหมุนสุดลดความร้อน และไดโอด 1N4007 กันไฟกระชากไม่ให้ ESP32 รีเซ็ต
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Step 3: 3-box Decision Logic -->
+          <div class="step-block">
+            <h3 class="step-heading"><span class="step-badge">STEP 3</span> ลอจิกตัดสินใจบนบอร์ด ESP32</h3>
+            <div class="three-col-grid logic-flow-grid">
+              <div class="logic-box">
+                <span class="logic-num">1) อ่านค่าทุก 1 วิ</span>
+                <p>เทียบ <strong>ΔQ_A = Q_in − Q_mid</strong> และ <strong>ΔQ_B = Q_mid − Q_out</strong> คู่แรงดัน (เผื่อแกว่ง ±0.4 L/m)</p>
+              </div>
+              <div class="logic-box">
+                <span class="logic-num">2) เช็กซ้ำครบ 5 วิ?</span>
+                <p>กลางวันจับ <strong>ΔQ ≥ 1.0 L/m</strong> กลางคืนจับแรงดันตก <strong>P ≤ 2.4 bar</strong> ต้องค้างครบ 5 วินาทีจึงสั่งงาน</p>
+              </div>
+              <div class="logic-box">
+                <span class="logic-num">3) รั่วเล็กเตือน / แตกหนักปิดวาล์ว</span>
+                <p>รั่วซึมติดไฟเหลือง, แตกหนัก (<strong>ΔQ ≥ 2.5 L/m &amp; P ≤ 2.1 bar</strong>) สั่งหมุนบอลวาล์ว 12V ปิดทันทีแม้ไร้เน็ต</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Golden ? Blocks -->
+          <div class="step-block">
+            <h3 class="step-heading"><span class="step-badge">STEP 4</span> กดบล็อก ? สีทอง ดูวิธีป้องกันเคสหลุด</h3>
+            <div class="qblock-row" role="group" aria-label="เคล็ดลับป้องกันเคสหลุด">
+              <button type="button"
+                      class="qblock-btn is-active"
+                      aria-expanded="true"
+                      data-tip-target="debounce"
+                      data-tip-title="1) สเปก YF-S201 (1–30 L/min) + แรงดันตกกลางคืน + 5s Debounce"
+                      data-tip-body="เซนเซอร์ YF-S201 วัดแม่นในช่วง 1–30 L/min ดังนั้นตอนกลางวันระบบตั้งเกณฑ์รั่วซึมที่ ΔQ ≥ 1.0 L/min (เผื่อแกว่ง ±0.4 L/m) ส่วนกลางคืนตี 1–4 ที่น้ำหยุดไหล 0.0 L/m จะใช้ Pressure Sensor จับแรงดันตก ≤ 2.4 bar แทน พร้อมเช็กซ้ำครบ 5 วินาทีทุกเคส">
+                <span class="qmark" aria-hidden="true">?</span>
+                <span class="qlabel">กัน False Alarm</span>
+              </button>
+
+              <button type="button"
+                      class="qblock-btn"
+                      aria-expanded="false"
+                      data-tip-target="flyback"
+                      data-tip-title="2) บอลวาล์ว 12V CR02 (0W Standby) + SPDT Relay + 1N4007 + LM2596"
+                      data-tip-body="ใช้ Motorized Ball Valve 12V แบบ CR02 (3 เส้นพร้อม Limit Switch ภายใน) สั่งผ่าน 1-Ch SPDT Relay (COM=+12V, NC→OPEN, NO→CLOSE) เมื่อหมุนเปิดหรือปิดสุดวาล์วจะตัดไฟเองไม่กินไฟแช่และไม่ร้อน พร้อมไดโอด 1N4007 กันไฟกระชากและ LM2596 แยกไฟ 5V ให้ ESP32">
+                <span class="qmark" aria-hidden="true">?</span>
+                <span class="qlabel">วาล์ว &amp; กันรีเซ็ต</span>
+              </button>
+
+              <button type="button"
+                      class="qblock-btn"
+                      aria-expanded="false"
+                      data-tip-target="failsafe"
+                      data-tip-title="3) Edge Fail-Safe ทำงานได้แม้ Wi-Fi ล่ม"
+                      data-tip-body="การตัดสินใจทั้งหมดรันอยู่บน ESP32 ที่หน้างาน หากตรวจพบท่อแตกหนัก (ΔQ ≥ 2.5 L/m และแรงดันตก ≤ 2.1 bar) บอร์ดจะสั่ง SPDT Relay หมุนบอลวาล์วปิดทันทีแม้ไม่มีเน็ต แล้วเก็บ Log ค้างส่งขึ้น MQTT ทันทีที่ Wi-Fi กลับมา">
+                <span class="qmark" aria-hidden="true">?</span>
+                <span class="qlabel">Edge Fail-Safe</span>
+              </button>
+
+              <button type="button"
+                      class="qblock-btn"
+                      aria-expanded="false"
+                      data-tip-target="lorawan"
+                      data-tip-title="4) ต่อยอดสู่ท่อประปาเมืองจริงด้วย LoRaWAN"
+                      data-tip-body="จากต้นแบบ Wi-Fi ในระยะสั้น สามารถเปลี่ยนโมดูลสื่อสารเป็น LoRaWAN (ระยะ 2–10 กม. กินไฟต่ำ) ติดตามจุดเชื่อมต่อท่อหลักและโซนชุมชน พร้อม Solar + แบตเตอรี่สำรอง เพื่อเฝ้าระวังน้ำสูญเสีย (Non-Revenue Water) ในระดับตำบลหรือเทศบาลได้จริง">
+                <span class="qmark" aria-hidden="true">?</span>
+                <span class="qlabel">ต่อยอด LoRaWAN</span>
+              </button>
+            </div>
+
+            <div id="qblock-tip-box" class="qblock-tip-box" aria-live="polite">
+              <h4 id="qblock-tip-title">1) สเปก YF-S201 (1–30 L/min) + แรงดันตกกลางคืน + 5s Debounce</h4>
+              <p id="qblock-tip-body">
+                เซนเซอร์ YF-S201 วัดแม่นในช่วง 1–30 L/min ดังนั้นตอนกลางวันระบบตั้งเกณฑ์รั่วซึมที่ ΔQ ≥ 1.0 L/min (เผื่อแกว่ง ±0.4 L/m)
+                ส่วนกลางคืนตี 1–4 ที่น้ำหยุดไหล 0.0 L/m จะใช้ Pressure Sensor จับแรงดันตก ≤ 2.4 bar แทน พร้อมเช็กซ้ำครบ 5 วินาทีทุกเคส
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: BUDGET & OUTLOOK -->
+    <section id="sec-summary" class="pixel-window">
+      <div class="window-bar">
+        <h2 class="window-title">04 // งบประมาณต้นแบบ (~1,580 บาท) &amp; การต่อยอด</h2>
+        <span class="window-close-glyph" aria-hidden="true">X</span>
+      </div>
+      <div class="window-body">
+        <div tabindex="0" role="region" aria-labelledby="bom-table-caption" class="table-wrapper">
+          <table class="bom-table">
+            <caption id="bom-table-caption">รายการอุปกรณ์และงบประมาณจัดทำต้นแบบ WARP-GUARD</caption>
+            <thead>
+              <tr>
+                <th scope="col">อุปกรณ์</th>
+                <th scope="col">จำนวน</th>
+                <th scope="col">ราคาประมาณ</th>
+                <th scope="col">หน้าที่ในระบบ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">ESP32 DevKit V1</th>
+                <td>1 บอร์ด</td>
+                <td>~160 บาท</td>
+                <td>ประมวลผล Edge Logic, อ่านค่าเซนเซอร์ 3 โซน และส่ง MQTT</td>
+              </tr>
+              <tr>
+                <th scope="row">Water Flow Sensor YF-S201 (1/2")</th>
+                <td>3 ตัว</td>
+                <td>~360 บาท</td>
+                <td>วัดอัตราการไหลต้นทาง (Q_IN), กลางท่อ (Q_MID) และปลายทาง (Q_OUT)</td>
+              </tr>
+              <tr>
+                <th scope="row">Water Pressure Sensor (0–5 bar)</th>
+                <td>1 ตัว</td>
+                <td>~320 บาท</td>
+                <td>ตรวจจับแรงดันน้ำตกทั้งกลางคืน (≤ 2.4 bar) และเคสท่อแตกหนัก (≤ 2.1 bar)</td>
+              </tr>
+              <tr>
+                <th scope="row">Motorized Ball Valve 12V (CR02, 3-Wire w/ Limit Switch)</th>
+                <td>1 ตัว</td>
+                <td>~330 บาท</td>
+                <td>วาล์วไฟฟ้ามี Limit Switch ตัดไฟเองเมื่อหมุนสุด (0W Standby ไม่ร้อน)</td>
+              </tr>
+              <tr>
+                <th scope="row">1-Ch SPDT Relay 5V + Flyback Diode 1N4007</th>
+                <td>1 ชุด</td>
+                <td>~45 บาท</td>
+                <td>สลับหน้าสัมผัส NC→OPEN / NO→CLOSE ให้บอลวาล์ว พร้อมกันไฟย้อนกลับ</td>
+              </tr>
+              <tr>
+                <th scope="row">Adapter 12V 2A + Buck LM2596 (12V→5V)</th>
+                <td>1 ชุด</td>
+                <td>~155 บาท</td>
+                <td>จ่ายไฟ 12V ให้มอเตอร์วาล์ว และลดแรงดันเป็น 5V เสถียรเลี้ยง ESP32</td>
+              </tr>
+              <tr>
+                <th scope="row">LED 3 สี + Active Buzzer + Push Button</th>
+                <td>1 ชุด</td>
+                <td>~60 บาท</td>
+                <td>แสดงไฟสถานะ 3 สี เสียงแจ้งเตือน และปุ่มเปิดวาล์วคืน (รีเซ็ต)</td>
+              </tr>
+              <tr>
+                <th scope="row">กล่องกันน้ำ IP65 + ข้อต่อ PVC + สายไฟ</th>
+                <td>1 ชุด</td>
+                <td>~150 บาท</td>
+                <td>ป้องกันความชื้นและติดตั้งเข้ากับท่อ PVC 1/2 นิ้วจริง</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="2">รวมงบประมาณทั้งหมด (ต้นแบบ 2 โซน)</th>
+                <td colspan="2"><strong>~1,580 บาท</strong></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <h3 class="summary-subheading">สิ่งที่ได้จากโครงงาน &amp; การต่อยอด</h3>
+        <div class="three-col-grid">
+          <article class="mini-step step-red">
+            <span class="step-num">OUTCOME 1</span>
+            <h3>ระบุโซนรั่ว &amp; หยุดน้ำใน 5 วิ</h3>
+            <p>แยกจุดรั่ว Zone A / Zone B ได้จริงและหมุนบอลวาล์วปิดอัตโนมัติที่ตัวบอร์ดแม้ไม่มี Wi-Fi</p>
+          </article>
+
+          <article class="mini-step step-gold">
+            <span class="step-num">OUTCOME 2</span>
+            <h3>งบประหยัด ~1,580 บาท</h3>
+            <p>ใช้อะไหล่มาตรฐานพร้อม Motorized Ball Valve CR02 ไม่กินไฟค้าง ประกอบลงกล่อง IP65 ต่อท่อจริงได้ทันที</p>
+          </article>
+
+          <article class="mini-step step-blue">
+            <span class="step-num">NEXT STEP</span>
+            <h3>ต่อยอด LoRaWAN + โซลาร์เซลล์</h3>
+            <p>ขยายระยะส่งข้อมูลหลายกิโลเมตรเพื่อลดน้ำสูญเสีย (Non-Revenue Water) ในท่อประปาชุมชน</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ground-footer">
+    <div class="grass-strip" aria-hidden="true"></div>
+    <div class="brick-ground">
+      <div class="container footer-inner">
+        <p class="footer-title">WARP-GUARD • MISSION 03: SUPER MARIO SPECIAL MISSION</p>
+        <p class="footer-sub">IOTE CAMP 3 • KMITL — EDGE WATER-LEAK DETECTION &amp; MOTORIZED VALVE PROTOTYPE</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
